@@ -1,4 +1,7 @@
-Welcome to the VueTutorial wiki!
+
+Props child component
+
+***
 
 * Props 통해 child component 를 re-rendering 하고 싶을 때
 
@@ -11,7 +14,7 @@ Vue에서 key는 각 특정 component에 특정 값을 매핑해 두는데 이�
 그래서, key가 동일하면 component가 변하지 않지만
 key가 변하면 Vue는 예전 component 를 지우고 새로운 component를 만듭니다.
 
- 
+```
 <code-highlight language="javascript" :key="componentKey">
   {{ content }}
 </code-highlight>
@@ -33,3 +36,4 @@ export default {
       this.componentKey += 1;
     }
 }    
+```
