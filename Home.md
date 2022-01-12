@@ -2,7 +2,7 @@
 
 1. [Props](#1장.-Props-관련)
 2. [Computed](#2장.-Computed-관련)
-
+3. [Ref](#3장.-Ref-관련)
 
 ---
 ## 1장. Props 관련
@@ -37,3 +37,19 @@ export default {
 ```
 
 ## 2장. Computed 관련
+--
+
+## 3장. Ref 관련
+
+### 부모에서 자식 component 의 method 호출
+
+```
+<chart-container ref="childComponentRef"/>
+...
+  methods:{
+    getStream : function(){
+      this.$refs.childComponentRef.reload();
+    }
+  },
+```
+
