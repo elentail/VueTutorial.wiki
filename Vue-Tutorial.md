@@ -54,6 +54,4 @@ export default {
     }
   },
 ```
-
-
-#Stack Program
+stack program
