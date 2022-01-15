@@ -55,5 +55,5 @@ export default {
   },
 ```
 
-~생략~
+
 #Stack Program
