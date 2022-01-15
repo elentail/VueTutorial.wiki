@@ -5,7 +5,7 @@
 3. [Ref](#3장.-Ref-관련)
 
 ---
-## 1장. Props 관련
+##1장. Props 관련
 
 ### Props 를 통한 child component update
 
