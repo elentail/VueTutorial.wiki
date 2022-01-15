@@ -3,6 +3,8 @@
 1. [Props](#1장.-Props-관련)
 2. [Computed](#2장.-Computed-관련)
 3. [Ref](#3장.-Ref-관련)
+4. [Stack](#stack-program)
+
 
 ---
 ## `1장. Props 관련`
@@ -53,3 +55,5 @@ export default {
   },
 ```
 
+~생략~
+#Stack Program
