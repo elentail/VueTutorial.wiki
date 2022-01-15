@@ -8,6 +8,10 @@
 6. [nginx uwsgi 연동](#6-nginx-uwsgi-연동)
 ___
 
+## 전체 구조
+![구조](https://i.imgur.com/haqK19z.png)
+___
+
 ## 0 가상화 환경 만들기
 #### python venv 를 통해 가상화 환경
 * python -m venv ./venv
