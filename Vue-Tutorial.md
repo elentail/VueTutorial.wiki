@@ -40,6 +40,7 @@ export default {
 --
 
 ## 3장. Ref 관련
+#3장 -Ref 관련
 
 ### 부모에서 자식 component 의 method 호출
 
