@@ -6,7 +6,7 @@
 ___
 
 ## flask 서버 만들기
-### *hello.py
+### - hello.py
 ```
 from flask import Flask
 app = Flask(__name__)
