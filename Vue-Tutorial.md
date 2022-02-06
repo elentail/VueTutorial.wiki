@@ -55,7 +55,7 @@ export default {
   },
 ```
 
-### 부모에서 자식 component 의 event 호출
+### >부모에서 자식 component 의 event 호출
 #### Child Component
 ```
 <template>
