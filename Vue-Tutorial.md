@@ -1,8 +1,8 @@
 ## 목차
 
-1. [Props](#1장.-props-관련)
-2. [Computed](#2장.-computed-관련)
-3. [Ref](#3장.-ref-관련)
+1. [Props](#1장-props-관련)
+2. [Computed](#2장-computed-관련)
+3. [Ref](#3장-ref-관련)
 
 
 ---
