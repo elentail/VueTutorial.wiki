@@ -78,6 +78,7 @@ export default {
 ___
 ## 4장. Emit 관련
 ### 자식에서 부모로 이벤트/데이터 전달
+#### Child Component
 ```
 data(){
   return{
@@ -88,6 +89,7 @@ mounted(){
   this.$emit('send-message', this.msg);
 }
 ```
+#### Parent Component
 ```
 <template>
   <child-component @send-message="sendMessage" />
