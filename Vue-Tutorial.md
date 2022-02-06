@@ -54,14 +54,15 @@ export default {
     }
   },
 ```
-stack program
 
 ### 부모에서 자식 component 의 event 호출
+#### Child Component
 ```
 <template>
   <button type="button" ref="btn" @click="childFunc">Click</button>
 </template>
 ```
+#### Parent Component
 ```
 <template>
   <child-component ref="childComponent" />
