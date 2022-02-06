@@ -55,3 +55,22 @@ export default {
   },
 ```
 stack program
+
+### 부모에서 자식 component 의 event 호출
+```
+<template>
+  <button type="button" ref="btn" @click="childFunc">Click</button>
+</template>
+```
+```
+<template>
+  <child-component ref="childComponent" />
+</template>
+<script>
+  export default{
+    mounted() {
+      this.$refs.childComponent.$refs.btn.click();
+    }
+  }
+</script>
+```
