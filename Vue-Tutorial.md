@@ -75,9 +75,32 @@ export default {
   }
 </script>
 ```
+
+### 부모 컴포넌트에서 자식 컴포넌트 데이터 옵션 동기화
+
+#### Child Component
+
+```
+<template>
+  <button type="button" ref="btn" @click="childFunc">Click</button>
+</template>
+<script>
+export default{
+  data() {
+    return {
+
+    }
+  }
+}
+</script>
+```
+
 ___
+
 ## 4장. Emit 관련
+
 ### 자식에서 부모로 이벤트/데이터 전달
+
 #### Child Component
 ```
 data(){
@@ -89,7 +112,9 @@ mounted(){
   this.$emit('send-message', this.msg);
 }
 ```
+
 #### Parent Component
+
 ```
 <template>
   <child-component @send-message="sendMessage" />
