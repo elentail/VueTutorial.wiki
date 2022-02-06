@@ -3,7 +3,7 @@
 1. [Props](#1장-props-관련)
 2. [Computed](#2장-computed-관련)
 3. [Ref](#3장-ref-관련)
-
+4. [Emit](#4장-emit-관련)
 
 ---
 
@@ -56,7 +56,7 @@ export default {
 ```
 
 ### 부모에서 자식 component 의 event 호출
-#### - Child Component
+#### Child Component
 ```
 <template>
   <button type="button" ref="btn" @click="childFunc">Click</button>
@@ -74,4 +74,32 @@ export default {
     }
   }
 </script>
+```
+___
+## 4장. Emit 관련
+### 자식에서 부모로 이벤트/데이터 전달
+```
+data(){
+  return{
+    msg: '자식 컴포터넌트로부터 보내는 메세지'
+  }
+},
+mounted(){
+  this.$emit('send-message', this.msg);
+}
+```
+```
+<template>
+  <child-component @send-message="sendMessage" />
+</template>
+<script>
+import ChildComponent from './ChildComponent.vue';
+export default{
+  components: {ChildComponent},
+  methods: {
+    sendMessage(data){
+      console.log(data);
+    }
+  }
+}
 ```
