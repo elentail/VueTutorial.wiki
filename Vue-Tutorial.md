@@ -138,11 +138,12 @@ ___
 
 ## 5장. mitt 관련
 
-### 컴포넌트간 이벤트 전달
+### 1. 컴포넌트간 이벤트 전달
 
 #### npm install --save mitt
 
 #### main.js
+
 ```
 import { createApp } from 'vue'
 import App from './App.vue'
@@ -200,4 +201,53 @@ export default {
   }
 };
 </script>
+```
+
+### 2. 컴포넌트간 이벤트 전달 (custom class)
+
+#### event.js (Event Class)
+
+```javascript
+//events - a super-basic Javascript (publish subscribe) pattern
+
+class Event{
+    constructor(){
+        this.events = {};
+    }
+
+    $on(eventName, fn) {
+        this.events[eventName] = this.events[eventName] || [];
+        this.events[eventName].push(fn);
+    }
+
+    $off(eventName, fn) {
+        if (this.events[eventName]) {
+            for (var i = 0; i < this.events[eventName].length; i++) {
+                if (this.events[eventName][i] === fn) {
+                    this.events[eventName].splice(i, 1);
+                    break;
+                }
+            };
+        }
+    }
+
+    $emit(eventName, data) {
+        if (this.events[eventName]) {
+            this.events[eventName].forEach(function(fn) {
+                fn(data);
+            });
+        }
+    }
+}
+
+export default new Event();
+```
+
+#### main.js
+```javascript
+import Vue from 'vue';
+import $bus from '.../event.js';
+...
+app.config.globalProperties.$bus = $bus;
+...
 ```
