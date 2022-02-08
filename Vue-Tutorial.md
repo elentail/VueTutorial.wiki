@@ -284,7 +284,7 @@ const app = createApp(App);
 app.use(router).mixin(mixins).mount('#app')
 ```
 
-### component.vue
+#### component.vue
 ```javascript
     //this.$api 로 사용가능
     methods:{
@@ -293,4 +293,4 @@ app.use(router).mixin(mixins).mount('#app')
         }
     },
 ```
-###
+
