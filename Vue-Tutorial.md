@@ -149,6 +149,55 @@ import App from './App.vue'
 import mitt from 'mitt';
 const emitter = mitt();
 const app = createApp(App);
-app.config.globalProperties.emitter = emitter;
+
+// emitter 로 쓰면 오류 $emiiter 로 쓰자
+app.config.globalProperties.$emitter = emitter;
 app.mount('#app');
+```
+#### Component1.vue
+```
+<template>
+  <header>
+    <button @click="toggleSidebar">toggle</button>
+  </header>
+</template>
+<script >
+export default { 
+  data() {
+    return {
+      sidebarOpen: true
+    };
+  },
+  methods: {
+    toggleSidebar() {
+      this.sidebarOpen = !this.sidebarOpen;
+      this.$emitter.emit("toggle-sidebar", this.sidebarOpen);
+    }
+  }
+};
+</script>
+```
+#### Component2.vue
+```
+<template>
+  <aside class="sidebar" :class="{'sidebar--toggled': !isOpen}">
+      {{isOpen}}
+  </aside>
+</template>
+<script>
+export default {
+  name: "sidebar",
+  data() {
+    return {
+      isOpen: true
+    };
+  },
+  mounted() { 
+    this.$emitter.on("toggle-sidebar", isOpen => {
+        console.log('toogle trigger', isOpen, this.isOpen);
+        this.isOpen = isOpen;
+    });
+  }
+};
+</script>
 ```
