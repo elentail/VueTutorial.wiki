@@ -4,6 +4,10 @@
 2. [Computed](#2장-computed-관련)
 3. [Ref](#3장-ref-관련)
 4. [Emit](#4장-emit-관련)
+5. [Mitt](#5장-mitt-관련)
+6. [Mixin]
+7. [Composition API]
+8. [Vuex]
 
 ---
 
@@ -129,4 +133,22 @@ export default{
     }
   }
 }
+```
+___
+
+## 5장. mitt 관련
+
+### 컴포넌트간 이벤트 전달
+
+#### npm install --save mitt
+
+#### main.js
+```
+import { createApp } from 'vue'
+import App from './App.vue'
+import mitt from 'mitt';
+const emitter = mitt();
+const app = createApp(App);
+app.config.globalProperties.emitter = emitter;
+app.mount('#app');
 ```
