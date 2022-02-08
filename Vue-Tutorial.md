@@ -5,7 +5,7 @@
 3. [Ref](#3장-ref-관련)
 4. [Emit](#4장-emit-관련)
 5. [Mitt](#5장-mitt-관련)
-6. [Mixin]
+6. [Mixin](#6장-mixin-관련)
 7. [Composition API]
 8. [Vuex]
 
@@ -251,3 +251,46 @@ import $bus from '.../event.js';
 app.config.globalProperties.$bus = $bus;
 ...
 ```
+___
+
+## 6장. Mixin 관련
+
+### mixin 을 통해 공통 함수 사용
+
+#### mixins.js
+```javascript
+import axios from 'axios';
+export default{
+    methods:{
+        async $api(url, method, data){
+            return (await axios({
+                method,
+                url,
+                data}).catch(e=>{
+                    console.log(e);
+                })).data;
+        }
+    }
+}
+```
+
+#### main.js
+```javascript
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router'
+import mixins from './mixins'
+const app = createApp(App);
+app.use(router).mixin(mixins).mount('#app')
+```
+
+### component.vue
+```javascript
+    //this.$api 로 사용가능
+    methods:{
+        async getList(){
+             this.productList = await this.$api("https://afc29c62-4c55-496f-9383-4fd2bcce3c67.mock.pstmn.io/list", "get");
+        }
+    },
+```
+###
