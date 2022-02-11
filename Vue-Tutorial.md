@@ -6,7 +6,7 @@
 4. [Emit](#4장-emit-관련)
 5. [Mitt](#5장-mitt-관련)
 6. [Mixin](#6장-mixin-관련)
-7. [Composition API]
+7. [Composition API](#7장-composition-api-관련)
 8. [Vuex]
 
 ---
@@ -255,7 +255,7 @@ ___
 
 ## 6장. Mixin 관련
 
-### mixin 을 통해 공통 함수 사용
+### mixin 을 통해 공통 전역 함수 사용
 
 #### mixins.js
 ```javascript
@@ -294,3 +294,123 @@ app.use(router).mixin(mixins).mount('#app')
     },
 ```
 
+### mixin 을 통해 컴포넌트에서만 사용
+
+#### api.js
+```javascript
+import axios from 'axios';
+
+export default {
+  mounted() {
+    console.log('믹스인 mounted');
+  },
+  unmounted() {
+    console.log('믹스인 unmounted');
+  },
+  methods: {
+    async $callAPI(url, method, data) {
+      return (await axios({
+        method: method,
+        url,
+        data
+      }).catch(e => {
+        console.log(e);
+      })).data;
+    }
+  }
+}
+```
+
+#### MixinComponent.vue
+
+```
+<template>
+  <div></div>
+</template>
+
+<script>
+import ApiMixin from '../api.js';
+export default {
+  mixins: [ApiMixin], //사용할 믹스인 파일을 배열로 등록
+  data() {
+    return {
+      productList: []
+    };
+  },
+  async mounted() {
+    this.productList = await this.$callAPI("https://ada1e106-f1b6-4ff2-be04-e311ecba599d.mock.pstmn.io/list","get");
+    console.log(this.productList);
+  }
+}
+</script>
+```
+
+## 7장. Composition api 관련
+
+#### main.js 에 store 등록
+import store from './store' //Vuex 저장소 추가
+app.use(store)
+
+#### store.js
+```javascript
+import {
+  createStore
+} from 'vuex'
+
+const store = createStore({
+  state() {
+    return {
+      count: 0,
+      cart: [{
+        product_id: 1,
+        product_name: "아이폰 거치대",
+        category: "A"
+      }]
+    }
+  },
+  getters: {
+    cartCount: (state) => {
+      return state.cart.length;
+    }
+  },
+  mutations: {
+    increment(state) {
+      state.count++
+    }
+  },
+  actions: {
+    increment(context) {
+      //비동기 처리 로직 수행 가능
+      context.commit('increment')
+    }
+  }
+})
+
+export default store;
+```
+
+#### StoreAccess.vue - Component에서 사용
+```
+<template>
+  <p>Count : {{count}}</p>
+  <p>cartCount : {{cartCount}}</p>
+  <button type="button" @click="increment">Increment</button>
+</template>
+<script>
+export default {
+  computed: {
+    count() {
+      return this.$store.state.count;
+    },
+    cartCount() {
+      return this.$store.getters.cartCount;
+    }
+  },
+  methods: {
+    increment() {
+     this.$store.commit('increment');
+   }
+  }
+}
+</script>
+```
