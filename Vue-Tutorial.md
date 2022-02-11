@@ -348,8 +348,8 @@ export default {
 ## 8.장 Vuex 관련
 
 #### main.js 에 store 등록
-import store from './store' //Vuex 저장소 추가
-app.use(store)
+*    import store from './store' //Vuex 저장소 추가
+*    app.use(store)
 
 #### store.js
 ```javascript
