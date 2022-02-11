@@ -7,7 +7,7 @@
 5. [Mitt](#5장-mitt-관련)
 6. [Mixin](#6장-mixin-관련)
 7. [Composition API](#7장-composition-api-관련)
-8. [Vuex]
+8. [Vuex](#8장-Vuex-관련)
 
 ---
 
@@ -345,7 +345,7 @@ export default {
 </script>
 ```
 
-## 7장. Composition api 관련
+## 8.장 Vuex 관련
 
 #### main.js 에 store 등록
 import store from './store' //Vuex 저장소 추가
