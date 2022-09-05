@@ -480,3 +480,61 @@ export default {
 }
 </script>
 ```
+
+### vue2 v-model with select
+```javascript
+//parent
+
+<template>
+  <div>
+    <child-vue v-model="inputText"></child-vue>
+    <button type="button">{{ inputText }}</button>
+  </div>
+</template>
+
+<script>
+import ChildVue from './Child.vue';
+export default {
+  name: 'ParentVue',
+  components: {
+    ChildVue,
+  },
+  data() {
+    return { inputText: '' }
+  }
+}
+</script>
+
+
+//child
+<template>
+  <div>
+    <div>Selected: {{ selected }}</div>
+
+    <select :value="selected" @change="updateInput">
+      <option disabled value="">Please select one</option>
+      <option>A</option>
+      <option>B</option>
+      <option>C</option>
+    </select>
+
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'ChildVue',
+  props: ['value'],
+  emmits: ['input'],
+  data: () => ({
+    selected: '',
+  }),
+  methods: {
+    updateInput: function (event) {
+      this.selected = event.target.value;
+      this.$emit('input', event.target.value);
+    }
+  }
+}
+</script>
+```
