@@ -8,6 +8,7 @@
 6. [Mixin](#6장-mixin-관련)
 7. [Composition API](#7장-composition-api-관련)
 8. [Vuex](#8장-Vuex-관련)
+9. [V-model 양방향 바인딩](#9장-v-model-관련)
 
 ---
 
@@ -410,6 +411,71 @@ export default {
     increment() {
      this.$store.commit('increment');
    }
+  }
+}
+</script>
+```
+___
+## 9장. V-Model 관련
+
+### vue2 version
+#### v-model 은 v-bin:value 와 v-on:input 의 조합으로 바꿀 수 있음
+- (1) input 태그에는 value / input
+- (2) checkbox 태그에는 checked / change
+- (3) select 태그에는 value / change
+
+```javascript
+// parent
+<div>
+  <my-input v-model="inputText"></my-input>
+</div>
+
+// child
+<template>
+  <input :value="value" @input="onInput">
+</template>
+<script>
+export default {
+  props: ['value'],
+  methods: {
+    onInput(event) {
+      this.$emit('input', event.target.value);
+    }
+  }
+}
+</script>
+
+```
+
+### vue3 version
+```javascript
+// parent
+<template>
+  <div>
+    <my-input v-model="inputText"></my-input>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return { inputText: '' }
+  }
+}
+</script>
+
+// child
+<template>
+  <input :value="modelValue" @input="onInput">
+</template>
+
+<script>
+export default {
+  props: ['modelValue'],
+  methods: {
+    onInput(event) {
+      this.$emit('update:modelValue', event.target.value);
+    }
   }
 }
 </script>
