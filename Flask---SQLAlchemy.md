@@ -187,3 +187,22 @@ with session_scope() as session:
 
 
 ```
+
+참고
+
+[]
+
+https://planbs.tistory.com/entry/Engine%EA%B3%BC-Session-Scoped-Session
+
+https://gungadinn.github.io/data/2019/07/09/ORM/
+
+https://gggggeun.tistory.com/77
+
+
+[django orm vs sqlalchemy]
+
+https://ebs-integrator.com/blog/django-orm-vs-sql-alchemy/
+
+[docker]
+
+https://www.bearpooh.com/122
