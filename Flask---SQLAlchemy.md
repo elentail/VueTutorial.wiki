@@ -4,7 +4,9 @@
 2. [sqlalchemy table class](#2-table-class)
 3. [sqlalchemy table 초기화](#3-drop-create-table)
 4. [sqlalchemy session 설정](#4-session-설정)
-5. [전체코드](#5-전체코드)
+5. [backref vs back_populates](#5-backref-vs-back_populates)
+6. [전체코드](#6-전체코드)
+
 
 
 
@@ -121,7 +123,58 @@ with session_scope() as session:
     print(row.student);
 ```
 ___
-## 5. 전체코드
+## 5. backref vs back_populates
+### 1. backref 
+* 두 번째 테이블엔 관계를 명시해줄 필요가 없다. (relation)
+* 관계를 자동으로 채워주지 않는다.
+
+```python
+class Parent(Base):
+    __tablename__ = 'parent'
+    id = Column(Integer, primary_key=True)
+    children = relationship("Child", backref="parent")
+
+class Child(Base):
+    __tablename__ = 'child'
+    id = Column(Integer, primary_key=True)
+    parent_id = Column(Integer, ForeignKey('parent.id'))
+```
+>>> parent = Parent()
+>>> child = Child()
+>>> child.parent = parent
+>>> print(parent.children)
+[]
+
+
+
+
+### 2. back_populates 
+* 두 테이블에 모두 관계를 명시해주어야 한다.
+* SQLAlchemy가 관계를 자동으로 채워준다.
+
+```python
+class Parent(Base):
+    __tablename__ = 'parent'
+    id = Column(Integer, primary_key=True)
+    children = relationship("Child", back_populates="parent")
+
+class Child(Base):
+    __tablename__ = 'child'
+    id = Column(Integer, primary_key=True)
+    parent_id = Column(Integer, ForeignKey('parent.id'))
+    parent = relationship("Parent", back_populates="children")
+```
+
+>>> parent = Parent()
+>>> child = Child()
+>>> child.parent = parent
+>>> print(parent.children)
+[Child(...)]
+
+
+
+___
+## 6. 전체코드
 ```python
 
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
