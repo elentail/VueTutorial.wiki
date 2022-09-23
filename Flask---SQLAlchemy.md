@@ -6,7 +6,7 @@
 4. [sqlalchemy session 설정](#4-session-설정)
 5. [backref vs back_populates](#5-backref-vs-back_populates)
 6. [전체코드](#6-전체코드)
-
+7. [CASCADE]
 
 
 
@@ -138,12 +138,14 @@ class Child(Base):
     __tablename__ = 'child'
     id = Column(Integer, primary_key=True)
     parent_id = Column(Integer, ForeignKey('parent.id'))
-```
->>> parent = Parent()
->>> child = Child()
->>> child.parent = parent
->>> print(parent.children)
+
+parent = Parent()
+child = Child()
+child.parent = parent
+print(parent.children)
 []
+```
+
 
 
 
@@ -163,13 +165,15 @@ class Child(Base):
     id = Column(Integer, primary_key=True)
     parent_id = Column(Integer, ForeignKey('parent.id'))
     parent = relationship("Parent", back_populates="children")
+
+parent = Parent()
+child = Child()
+child.parent = parent
+print(parent.children)
+[Child(...)]
+
 ```
 
->>> parent = Parent()
->>> child = Child()
->>> child.parent = parent
->>> print(parent.children)
-[Child(...)]
 
 
 
@@ -177,13 +181,13 @@ ___
 ## 6. 전체코드
 ```python
 
-from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, ARRAY
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, relationship ,sessionmaker
 from contextlib import contextmanager
 
 
-engine = create_engine("postgresql://postgres:POSTGRES_PASS@localhost:5432/mydb", echo=True)
+engine = create_engine("postgresql://postgres:POSTGRES_PASS@localhost:5432/postgres", echo=True)
 Session = sessionmaker(bind=engine)
 #session = Session()
 
@@ -204,8 +208,24 @@ class StudentCourse(Base):
   
   id = Column(Integer, primary_key=True)
   content =Column(String)
+  some_array = Column(ARRAY(Integer))
   student_id = Column(Integer, ForeignKey("students.id"))
-  student = relationship("Student")
+  student = relationship("Student", backref="students")
+ 
+  
+# back_populates
+# SQLAlchemy가 관계를 자동으로 채워준다.
+class Parent(Base):
+    __tablename__ = 'parent'
+    id = Column(Integer, primary_key=True)
+    children = relationship("Child", back_populates="parent")
+
+class Child(Base):
+    __tablename__ = 'child'
+    id = Column(Integer, primary_key=True)
+    parent_id = Column(Integer, ForeignKey('parent.id', ondelete="cascade"))
+    parent = relationship("Parent", back_populates="children")  
+    
   
 @contextmanager
 def session_scope():
@@ -228,12 +248,16 @@ rk = Student(name='RK',fullname='RoRo K');
 ko = Student(name='KO',fullname='RuRu K');
 
 c1 = StudentCourse(content='C1',student_id=1);
-c2 = StudentCourse(content='C2',student_id=1);
+c2 = StudentCourse(content='C2',student_id=1,some_array=[1,3,5,7,9]);
 
+parent = Parent()
+child = Child()
+child.parent = parent
 
 with session_scope() as session:
   session.add_all([rk,ko])
   session.add_all([c1,c2])
+  session.add_all([parent, child])
 
   for row in session.query(StudentCourse).all():
     print(row.student);
@@ -250,6 +274,8 @@ https://planbs.tistory.com/entry/Engine%EA%B3%BC-Session-Scoped-Session
 https://gungadinn.github.io/data/2019/07/09/ORM/
 
 https://gggggeun.tistory.com/77
+
+https://velog.io/@inourbubble2/SQLAlchemy%EC%9D%98-backref%EC%99%80-backpopulates%EC%9D%98-%EC%B0%A8%EC%9D%B4
 
 
 [django orm vs sqlalchemy]
